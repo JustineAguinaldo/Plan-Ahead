@@ -1,0 +1,652 @@
+WindowManager:
+    LoadingScreen:
+    MainScreen:
+    UserSchoolPlanWindow:
+    UserWorkPlanWindow:
+    UserLifestylePlanWindow:
+    UserOthersPlanWindow:
+
+<LoadingScreen>:
+    name: "loading"
+    MDRectangleFlatIconButton:
+        icon: "calendar-check"
+        text: "Plan Ahead"
+        text_color: 0.5, 0.8, 0.8, 1
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+        font_size: "18sp"
+        on_release:
+            app.root.current = "main"
+            root.manager.transition.direction = "up"
+
+# ----------------------------------------------------------------------------------------
+
+<ContentNavigationDrawer>:
+    padding: "8dp"
+    spacing: "66dp"
+
+    ScrollView:
+        MDList:
+            Image:
+                source: "plan.png"
+                size_hint: None, None
+                size: "306dp", "180dp"
+
+            OneLineAvatarListItem:
+                text: "School"
+                on_release:
+                    root.navigationDrawer.set_state("close")
+                    root.screenManager.current = "schoolWindow"
+                IconLeftWidget:
+                    icon: "school"
+
+            OneLineAvatarListItem:
+                text: "Work"
+                on_release:
+                    root.navigationDrawer.set_state("close")
+                    root.screenManager.current = "workWindow"
+                IconLeftWidget:
+                    icon: "briefcase"
+
+            OneLineAvatarListItem:
+                text: "Lifestyle"
+                on_release:
+                    root.navigationDrawer.set_state("close")
+                    root.screenManager.current = "lifestyleWindow"
+                IconLeftWidget:
+                    icon: "nature-people"
+
+            OneLineAvatarListItem:
+                text: "Others"
+                on_release:
+                    root.navigationDrawer.set_state("close")
+                    root.screenManager.current = "othersWindow"
+                IconLeftWidget:
+                    icon: "cloud-question"
+
+# ----------------------------------------------------------------------------------------
+
+<SchoolList>
+    name: "school_list"
+    text: root.text
+    secondary_text: root.secondary_text
+    divider: None
+    IconLeftIcon:
+        icon: root.icon
+        theme_text_color: 'Custom'
+        text_color: rgba('#2d607c')
+    IconRightIcon:
+        icon: root.icon1
+        theme_text_color: 'Custom'
+        text_color: rgba('#2d607c')
+        on_release:
+            root.deletePlan()
+
+# ----------------------------------------------------------------------------------------
+
+<WorkList>
+    name: "work_list"
+    text: root.text
+    secondary_text: root.secondary_text
+    divider: None
+    IconLeftIcon:
+        icon: root.icon
+        theme_text_color: 'Custom'
+        text_color: rgba('#2d607c')
+    IconRightIcon:
+        icon: root.icon1
+        theme_text_color: 'Custom'
+        text_color: rgba('#2d607c')
+        on_release:
+            root.deletePlan()
+
+<LifestyleList>
+    name: "lifestyle_list"
+    text: root.text
+    secondary_text: root.secondary_text
+    divider: None
+    IconLeftIcon:
+        icon: root.icon
+        theme_text_color: 'Custom'
+        text_color: rgba('#2d607c')
+    IconRightIcon:
+        icon: root.icon1
+        theme_text_color: 'Custom'
+        text_color: rgba('#2d607c')
+        on_release:
+            root.deletePlan()
+
+<OthersList>
+    name: "others_list"
+    text: root.text
+    secondary_text: root.secondary_text
+    divider: None
+    IconLeftIcon:
+        icon: root.icon
+        theme_text_color: 'Custom'
+        text_color: rgba('#2d607c')
+    IconRightIcon:
+        icon: root.icon1
+        theme_text_color: 'Custom'
+        text_color: rgba('#2d607c')
+        on_release:
+            root.deletePlan()
+
+# ----------------------------------------------------------------------------------------
+
+<MainScreen>:
+    name: "main"
+    Screen:
+        BoxLayout:
+            orientation: "vertical"
+            MDToolbar:
+                title: "Plan Ahead"
+                elevation: 12
+                left_action_items: [["menu", lambda x: navigationDrawer.set_state("open")]]
+            Widget:
+
+        MDNavigationLayout:
+
+            MDNavigationDrawer:
+                id: navigationDrawer
+
+                BoxLayout:
+                    orientation: "vertical"
+
+            ScreenManager:
+                id: screenManager
+
+                Screen:
+                    name: "schoolWindow"
+
+                    MDCard:
+                        elevation: 12
+                        orientation: 'vertical'
+
+                        pos_hint: {'center_x': .5, 'center_y': .39}
+
+                        #size: root.width, root.height / 2
+                        size: self.size
+                        canvas:
+                            Color:
+                                rgba: rgba('#000000')
+                            Rectangle:
+                                pos: self.pos
+                                size: self.size
+
+                        ScrollView:
+
+                            MDGridLayout:
+                                id: school_content
+                                adaptive_height: True
+                                cols: 1
+
+                    MDFloatingActionButton:
+                        icon: "file-plus"
+                        pos_hint: {"center_x": 0.94, "center_y": 0.099}
+                        theme_text_color: "Custom"
+                        text_color: [1, 1, 1, 1]
+                        md_bg_color: app.theme_cls.primary_color
+                        user_font_size: 28
+                        elevation_normal: 12
+                        on_release:
+                            root.manager.current = "userSchoolPlanWindow"
+                            root.manager.transition.direction = "up"
+
+# ----------------------------------------------------------------------------------------
+
+                Screen:
+                    name: "workWindow"
+
+                    MDCard:
+                        elevation: 12
+                        orientation: 'vertical'
+                        pos_hint: {'center_x': .5, 'center_y': .39}
+                        #size: root.width, root.height / 2
+                        size: self.size
+                        canvas:
+                            Color:
+                                rgba: rgba('#000000')
+                            Rectangle:
+                                pos: self.pos
+                                size: self.size
+
+                        ScrollView:
+                            MDGridLayout:
+                                id: work_content
+                                adaptive_height: True
+                                cols: 1
+
+                    MDFloatingActionButton:
+                        icon: "file-plus"
+                        pos_hint: {"center_x": 0.94, "center_y": 0.099}
+                        theme_text_color: "Custom"
+                        text_color: [1, 1, 1, 1]
+                        md_bg_color: app.theme_cls.primary_color
+                        user_font_size: 28
+                        elevation_normal: 12
+                        on_release:
+                            root.manager.current = "userWorkPlanWindow"
+                            root.manager.transition.direction = "up"
+
+# ----------------------------------------------------------------------------------------
+
+                Screen:
+                    name: "lifestyleWindow"
+
+                    MDCard:
+                        elevation: 12
+                        orientation: 'vertical'
+                        pos_hint: {'center_x': .5, 'center_y': .39}
+                        #size: root.width, root.height / 2
+                        size: self.size
+                        canvas:
+                            Color:
+                                rgba: rgba('#000000')
+                            Rectangle:
+                                pos: self.pos
+                                size: self.size
+
+                        ScrollView:
+                            MDGridLayout:
+                                id: lifestyle_content
+                                adaptive_height: True
+                                cols: 1
+
+                    MDFloatingActionButton:
+                        icon: "file-plus"
+                        pos_hint: {"center_x": 0.94, "center_y": 0.099}
+                        theme_text_color: "Custom"
+                        text_color: [1, 1, 1, 1]
+                        md_bg_color: app.theme_cls.primary_color
+                        user_font_size: 28
+                        elevation_normal: 12
+                        on_release:
+                            root.manager.current = "userLifestylePlanWindow"
+                            root.manager.transition.direction = "up"
+
+# ----------------------------------------------------------------------------------------
+
+                Screen:
+                    name: "othersWindow"
+
+                    MDCard:
+                        elevation: 12
+                        orientation: 'vertical'
+                        pos_hint: {'center_x': .5, 'center_y': .39}
+                        #size: root.width, root.height / 2
+                        size: self.size
+                        canvas:
+                            Color:
+                                rgba: rgba('#000000')
+                            Rectangle:
+                                pos: self.pos
+                                size: self.size
+
+                        ScrollView:
+                            MDGridLayout:
+                                id: others_content
+                                adaptive_height: True
+                                cols: 1
+
+                    MDFloatingActionButton:
+                        icon: "file-plus"
+                        pos_hint: {"center_x": 0.94, "center_y": 0.099}
+                        theme_text_color: "Custom"
+                        text_color: [1, 1, 1, 1]
+                        md_bg_color: app.theme_cls.primary_color
+                        user_font_size: 28
+                        elevation_normal: 12
+                        on_release:
+                            root.manager.current = "userOthersPlanWindow"
+                            root.manager.transition.direction = "up"
+
+            MDNavigationDrawer:
+                id: navigationDrawer
+                ContentNavigationDrawer:
+                    screenManager: screenManager
+                    navigationDrawer: navigationDrawer
+
+# ----------------------------------------------------------------------------------------
+
+<UserSchoolPlanWindow>:
+    name: "userSchoolPlanWindow"
+
+    Screen:
+
+        BoxLayout:
+            pos_hint: {"center_x": 0.5, "y": 0.35}
+            size_hint: 0.6, None
+            height: self.minimum_height
+
+            orientation: "vertical"
+            spacing: "24dp"
+            padding: "44dp"
+
+            MDTextField:
+                id: userPlan
+
+                hint_text: "What's your plan?"
+                helper_text: "Please enter the upcoming events you don't want to miss"
+                helper_text_mode: "on_focus"
+                font_size: 18
+
+                line_color_focus: 1, 1, 1, 1
+                line_color_normal: 1, 1, 1, 1
+                current_hint_text_color: 1, 1, 1, 1
+                color_mode: 'custom'
+
+# ----------------------------------------------------------------------------------------
+
+            BoxLayout:
+                size_hint_y: None
+                height: self.minimum_height
+
+                MDTextField:
+                    id: userDate
+                    hint_text: "Date"
+                    helper_text: "Please click the button to pick a date"
+                    helper_text_mode: "on_focus"
+                    font_size: 18
+
+                    line_color_focus: 1, 1, 1, 1
+                    line_color_normal: 1, 1, 1, 1
+                    current_hint_text_color: 1, 1, 1, 1
+                    color_mode: 'custom'
+
+                MDIconButton:
+                    id: calendarButton
+                    icon: "calendar-question"
+                    on_release:
+                        root.userDatePicker()
+
+# ----------------------------------------------------------------------------------------
+
+            BoxLayout:
+                size_hint_y: None
+                height: self.minimum_height
+
+                MDTextField:
+                    id: userTime
+                    hint_text: "Time"
+                    helper_text: "Please click the button to pick time"
+                    helper_text_mode: "on_focus"
+                    font_size: 18
+
+                    line_color_focus: 1, 1, 1, 1
+                    line_color_normal: 1, 1, 1, 1
+                    current_hint_text_color: 1, 1, 1, 1
+                    color_mode: 'custom'
+
+                MDIconButton:
+                    id: timeButton
+                    icon: "clock-digital"
+                    on_release:
+                        root.userTimePicker()
+
+        MDBottomAppBar:
+
+            MDToolbar:
+                title: "Plan Ahead"
+                type: "bottom"
+                icon: "check"
+                left_action_items: [["arrow-up", lambda x: root.addUserTask()]]
+                mode: "end"
+                on_action_button: root.addUserTask()
+
+# ----------------------------------------------------------------------------------------
+
+<UserWorkPlanWindow>:
+    name: "userWorkPlanWindow"
+
+    Screen:
+
+        BoxLayout:
+            pos_hint: {"center_x": 0.5, "y": 0.35}
+            size_hint: 0.6, None
+            height: self.minimum_height
+
+            orientation: "vertical"
+            spacing: "24dp"
+            padding: "44dp"
+
+            MDTextField:
+                id: userPlan
+                hint_text: "What's your plan?"
+                helper_text: "Please enter the upcoming events you don't want to miss"
+                helper_text_mode: "on_focus"
+                font_size: 18
+
+                line_color_focus: 1, 1, 1, 1
+                line_color_normal: 1, 1, 1, 1
+                current_hint_text_color: 1, 1, 1, 1
+                color_mode: 'custom'
+
+# ----------------------------------------------------------------------------------------
+
+            BoxLayout:
+                size_hint_y: None
+                height: self.minimum_height
+
+                MDTextField:
+                    id: userDate
+                    hint_text: "Date"
+                    helper_text: "Please click the button to pick a date"
+                    helper_text_mode: "on_focus"
+                    font_size: 18
+
+                    line_color_focus: 1, 1, 1, 1
+                    line_color_normal: 1, 1, 1, 1
+                    current_hint_text_color: 1, 1, 1, 1
+                    color_mode: 'custom'
+
+                MDIconButton:
+                    id: calendarButton
+                    icon: "calendar-question"
+                    on_release:
+                        root.userDatePicker()
+
+# ----------------------------------------------------------------------------------------
+
+            BoxLayout:
+                size_hint_y: None
+                height: self.minimum_height
+
+                MDTextField:
+                    id: userTime
+                    hint_text: "Time"
+                    helper_text: "Please click the button to pick time"
+                    helper_text_mode: "on_focus"
+                    font_size: 18
+
+                    line_color_focus: 1, 1, 1, 1
+                    line_color_normal: 1, 1, 1, 1
+                    current_hint_text_color: 1, 1, 1, 1
+                    color_mode: 'custom'
+
+                MDIconButton:
+                    id: timeButton
+                    icon: "clock-digital"
+                    on_release:
+                        root.userTimePicker()
+
+        MDBottomAppBar:
+
+            MDToolbar:
+                title: "Plan Ahead"
+                type: "bottom"
+                icon: "check"
+                left_action_items: [["arrow-up", lambda x: root.addUserTask()]]
+                mode: "end"
+                on_action_button: root.addUserTask()
+
+# ----------------------------------------------------------------------------------------
+
+<UserLifestylePlanWindow>:
+    name: "userLifestylePlanWindow"
+
+    Screen:
+
+        BoxLayout:
+            pos_hint: {"center_x": 0.5, "y": 0.35}
+            size_hint: 0.6, None
+            height: self.minimum_height
+
+            orientation: "vertical"
+            spacing: "24dp"
+            padding: "44dp"
+
+            MDTextField:
+                id: userPlan
+                hint_text: "What's your plan?"
+                helper_text: "Please enter the upcoming events you don't want to miss"
+                helper_text_mode: "on_focus"
+                font_size: 18
+
+                line_color_focus: 1, 1, 1, 1
+                line_color_normal: 1, 1, 1, 1
+                current_hint_text_color: 1, 1, 1, 1
+                color_mode: 'custom'
+
+# ----------------------------------------------------------------------------------------
+
+            BoxLayout:
+                size_hint_y: None
+                height: self.minimum_height
+
+                MDTextField:
+                    id: userDate
+                    hint_text: "Date"
+                    helper_text: "Please click the button to pick a date"
+                    helper_text_mode: "on_focus"
+                    font_size: 18
+
+                    line_color_focus: 1, 1, 1, 1
+                    line_color_normal: 1, 1, 1, 1
+                    current_hint_text_color: 1, 1, 1, 1
+                    color_mode: 'custom'
+
+                MDIconButton:
+                    id: calendarButton
+                    icon: "calendar-question"
+                    on_release:
+                        root.userDatePicker()
+
+# ----------------------------------------------------------------------------------------
+
+            BoxLayout:
+                size_hint_y: None
+                height: self.minimum_height
+
+                MDTextField:
+                    id: userTime
+                    hint_text: "Time"
+                    helper_text: "Please click the button to pick time"
+                    helper_text_mode: "on_focus"
+                    font_size: 18
+
+                    line_color_focus: 1, 1, 1, 1
+                    line_color_normal: 1, 1, 1, 1
+                    current_hint_text_color: 1, 1, 1, 1
+                    color_mode: 'custom'
+
+                MDIconButton:
+                    id: timeButton
+                    icon: "clock-digital"
+                    on_release:
+                        root.userTimePicker()
+
+        MDBottomAppBar:
+
+            MDToolbar:
+                title: "Plan Ahead"
+                type: "bottom"
+                icon: "check"
+                left_action_items: [["arrow-up", lambda x: root.addUserTask()]]
+                mode: "end"
+                on_action_button: root.addUserTask()
+
+# ----------------------------------------------------------------------------------------
+
+<UserOthersPlanWindow>:
+    name: "userOthersPlanWindow"
+
+    Screen:
+
+        BoxLayout:
+            pos_hint: {"center_x": 0.5, "y": 0.35}
+            size_hint: 0.6, None
+            height: self.minimum_height
+
+            orientation: "vertical"
+            spacing: "24dp"
+            padding: "44dp"
+
+            MDTextField:
+                id: userPlan
+                hint_text: "What's your plan?"
+                helper_text: "Please enter the upcoming events you don't want to miss"
+                helper_text_mode: "on_focus"
+                font_size: 18
+
+                line_color_focus: 1, 1, 1, 1
+                line_color_normal: 1, 1, 1, 1
+                current_hint_text_color: 1, 1, 1, 1
+                color_mode: 'custom'
+
+# ----------------------------------------------------------------------------------------
+
+            BoxLayout:
+                size_hint_y: None
+                height: self.minimum_height
+
+                MDTextField:
+                    id: userDate
+                    hint_text: "Date"
+                    helper_text: "Please click the button to pick a date"
+                    helper_text_mode: "on_focus"
+                    font_size: 18
+
+                    line_color_focus: 1, 1, 1, 1
+                    line_color_normal: 1, 1, 1, 1
+                    current_hint_text_color: 1, 1, 1, 1
+                    color_mode: 'custom'
+
+                MDIconButton:
+                    id: calendarButton
+                    icon: "calendar-question"
+                    on_release:
+                        root.userDatePicker()
+
+# ----------------------------------------------------------------------------------------
+
+            BoxLayout:
+                size_hint_y: None
+                height: self.minimum_height
+
+                MDTextField:
+                    id: userTime
+                    hint_text: "Time"
+                    helper_text: "Please click the button to pick time"
+                    helper_text_mode: "on_focus"
+                    font_size: 18
+
+                    line_color_focus: 1, 1, 1, 1
+                    line_color_normal: 1, 1, 1, 1
+                    current_hint_text_color: 1, 1, 1, 1
+                    color_mode: 'custom'
+
+                MDIconButton:
+                    id: timeButton
+                    icon: "clock-digital"
+                    on_release:
+                        root.userTimePicker()
+
+        MDBottomAppBar:
+
+            MDToolbar:
+                title: "Plan Ahead"
+                type: "bottom"
+                icon: "check"
+                left_action_items: [["arrow-up", lambda x: root.addUserTask()]]
+                mode: "end"
+                on_action_button: root.addUserTask()
